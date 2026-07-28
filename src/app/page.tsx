@@ -462,7 +462,7 @@ export default function Home() {
   // ============================================
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="min-h-screen bg-background text-white overflow-x-hidden">
       
 
       
@@ -471,10 +471,10 @@ export default function Home() {
       {/* ========================================== */}
       {locationModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-zinc-900/90 backdrop-blur-xl border border-zinc-800/50 rounded-3xl p-8 max-w-md w-full shadow-2xl shadow-amber-500/10 animate-in zoom-in-95 duration-300">
+          <div className="bg-card/90 backdrop-blur-xl border border-zinc-800/50 rounded-3xl p-8 max-w-md w-full shadow-2xl shadow-primary/10 animate-in zoom-in-95 duration-300">
             <div className="text-center mb-8">
-              <div className="inline-block p-3 bg-amber-500/10 rounded-full mb-4">
-                <FiMapPin className="w-8 h-8 text-amber-500" />
+              <div className="inline-block p-3 bg-primary/10 rounded-full mb-4">
+                <FiMapPin className="w-8 h-8 text-primary" />
               </div>
               <h2 className="text-2xl font-bold font-display">Choose Your Location</h2>
               <p className="text-zinc-400 mt-2 text-sm font-body">Select delivery or pickup for accurate service</p>
@@ -486,7 +486,7 @@ export default function Home() {
                   onClick={() => setLocation(prev => ({ ...prev, mode: 'delivery' }))}
                   className={`p-4 rounded-xl border-2 transition-all ${
                     location.mode === 'delivery' 
-                      ? 'border-amber-500 bg-amber-500/10' 
+                      ? 'border-primary bg-primary/10' 
                       : 'border-zinc-700 hover:border-zinc-500'
                   }`}
                 >
@@ -497,7 +497,7 @@ export default function Home() {
                   onClick={() => setLocation(prev => ({ ...prev, mode: 'pickup' }))}
                   className={`p-4 rounded-xl border-2 transition-all ${
                     location.mode === 'pickup' 
-                      ? 'border-amber-500 bg-amber-500/10' 
+                      ? 'border-primary bg-primary/10' 
                       : 'border-zinc-700 hover:border-zinc-500'
                   }`}
                 >
@@ -512,7 +512,7 @@ export default function Home() {
                   <select
                     value={location.area}
                     onChange={(e) => setLocation(prev => ({ ...prev, area: e.target.value }))}
-                    className="w-full p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white focus:ring-2 focus:ring-amber-500 focus:border-transparent font-body"
+                    className="w-full p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent font-body"
                   >
                     <option value="">Select your area</option>
                     {BUSINESS_INFO.areas.map((area) => (
@@ -521,7 +521,7 @@ export default function Home() {
                   </select>
                   {location.area && (
                     <div className="mt-3 text-sm text-zinc-400 flex items-center gap-2 font-body">
-                      <FiTruck className="w-4 h-4 text-amber-500" />
+                      <FiTruck className="w-4 h-4 text-primary" />
                       Delivery Fee: {cartTotal >= BUSINESS_INFO.freeDeliveryThreshold ? 'FREE' : `Rs. ${BUSINESS_INFO.deliveryFee}`}
                       {cartTotal >= BUSINESS_INFO.freeDeliveryThreshold && ' (Free delivery on orders over Rs. 1,500)'}
                     </div>
@@ -531,7 +531,7 @@ export default function Home() {
 
               <button
                 onClick={handleLocationSubmit}
-                className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-amber-500/30 font-display"
+                className="w-full py-3 bg-gradient-to-r from-primary to-primary-dark text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/30 font-display"
               >
                 Continue
               </button>
@@ -547,7 +547,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             {/* Logo Image */}
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-amber-500/30 flex-shrink-0 bg-zinc-800">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 flex-shrink-0 bg-zinc-800">
               <Image
                 src="/rhlogo.PNG"
                 alt="RH Pizza Logo"
@@ -557,7 +557,7 @@ export default function Home() {
               />
             </div>
             <div className="text-2xl font-black tracking-tight font-display">
-              RH <span className="text-amber-500">PIZZA</span>
+              RH <span className="text-primary">PIZZA</span>
             </div>
           </div>
 
@@ -565,28 +565,28 @@ export default function Home() {
             <a 
               href="#menu" 
               onClick={(e) => handleNavClick(e, 'menu')}
-              className="hover:text-amber-400 transition-colors"
+              className="hover:text-primary transition-colors"
             >
               Menu
             </a>
             <a 
               href="#reviews" 
               onClick={(e) => handleNavClick(e, 'reviews')}
-              className="hover:text-amber-400 transition-colors"
+              className="hover:text-primary transition-colors"
             >
               Reviews
             </a>
             <a 
               href="#about" 
               onClick={(e) => handleNavClick(e, 'about')}
-              className="hover:text-amber-400 transition-colors"
+              className="hover:text-primary transition-colors"
             >
               About
             </a>
             <a 
               href="#contact" 
               onClick={(e) => handleNavClick(e, 'contact')}
-              className="hover:text-amber-400 transition-colors"
+              className="hover:text-primary transition-colors"
             >
               Contact
             </a>
@@ -599,7 +599,7 @@ export default function Home() {
             >
               <MdShoppingCart className="w-6 h-6" />
               {cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-amber-500 text-black text-xs font-bold rounded-full flex items-center justify-center font-display">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-black text-xs font-bold rounded-full flex items-center justify-center font-display">
                   {cart.reduce((sum, item) => sum + item.quantity, 0)}
                 </span>
               )}
@@ -661,7 +661,7 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-3xl">
             <h1 className="text-5xl mt-20 sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] tracking-tight font-display">
-              <span className="block text-amber-500">HOT, CHEESY</span>
+              <span className="block text-primary">HOT, CHEESY</span>
               <span className="block mt-2">& FRESH OFF THE OVEN</span>
             </h1>
 
@@ -676,7 +676,7 @@ export default function Home() {
                   e.preventDefault();
                   smoothScrollTo('menu');
                 }}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold rounded-full hover:scale-105 transition-all shadow-lg shadow-amber-500/30 font-display"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-black font-bold rounded-full hover:scale-105 transition-all shadow-lg shadow-primary/30 font-display"
               >
                 Explore Menu <FiArrowRight className="w-4 h-4" />
               </a>
@@ -692,15 +692,15 @@ export default function Home() {
 
             <div className="mt-12 flex flex-wrap gap-8">
               <div>
-                <div className="text-2xl font-bold text-amber-500 font-display">{BUSINESS_INFO.deliveryTime}</div>
+                <div className="text-2xl font-bold text-primary font-display">{BUSINESS_INFO.deliveryTime}</div>
                 <div className="text-sm text-zinc-400 font-body">Avg. Delivery</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-amber-500 font-display">{BUSINESS_INFO.rating}★</div>
+                <div className="text-2xl font-bold text-primary font-display">{BUSINESS_INFO.rating}★</div>
                 <div className="text-sm text-zinc-400 font-body">Customer Rating</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-amber-500 font-display">{BUSINESS_INFO.areas.length}+</div>
+                <div className="text-2xl font-bold text-primary font-display">{BUSINESS_INFO.areas.length}+</div>
                 <div className="text-sm text-zinc-400 font-body">Areas Covered</div>
               </div>
             </div>
@@ -714,7 +714,7 @@ export default function Home() {
       <section id="about" className="py-20 bg-black border-t border-white/5 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-amber-500 text-sm font-semibold uppercase tracking-wider font-body">Why Choose Us</span>
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">Why Choose Us</span>
             <h2 className="text-4xl md:text-5xl font-extrabold mt-2 font-display">The RH Pizza Experience</h2>
             <p className="text-zinc-400 mt-4 max-w-2xl mx-auto font-body">
               Premium ingredients, perfect craftsmanship, and a passion for pizza that shines through in every bite.
@@ -725,10 +725,10 @@ export default function Home() {
             {FEATURES.map((feature, index) => (
               <div
                 key={index}
-                className="group p-6 rounded-2xl bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/50 hover:border-amber-500/30 transition-all hover:-translate-y-1"
+                className="group p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-zinc-800/50 hover:border-primary/30 transition-all hover:-translate-y-1"
               >
-                <div className="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-amber-500/20 transition-colors">
-                  <feature.icon className="w-6 h-6 text-amber-500" />
+                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <feature.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 font-display">{feature.title}</h3>
                 <p className="text-zinc-400 text-sm leading-relaxed font-body">{feature.description}</p>
@@ -741,11 +741,11 @@ export default function Home() {
       {/* ========================================== */}
       {/* MENU / PRODUCTS */}
       {/* ========================================== */}
-      <section id="menu" className="py-20 bg-zinc-950/50 border-t border-white/5 scroll-mt-20">
+      <section id="menu" className="py-20 bg-surface border-t border-white/5 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
-              <span className="text-amber-500 text-sm font-semibold uppercase tracking-wider font-body">Our Menu</span>
+              <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">Our Menu</span>
               <h2 className="text-4xl md:text-5xl font-bold mt-2 font-display">Featured Pizzas & More</h2>
             </div>
             <div className="flex flex-wrap gap-2 mt-4 md:mt-0">
@@ -755,7 +755,7 @@ export default function Home() {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all font-body ${
                     selectedCategory === category
-                      ? 'bg-amber-500 text-black'
+                      ? 'bg-primary text-black'
                       : 'bg-zinc-800/50 text-zinc-400 hover:bg-zinc-800'
                   }`}
                 >
@@ -769,12 +769,12 @@ export default function Home() {
             {PRODUCTS.filter(p => selectedCategory === 'all' || p.category === selectedCategory).map((product) => (
               <div
                 key={product.id}
-                className="group bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/50 rounded-2xl overflow-hidden hover:border-amber-500/30 transition-all hover:-translate-y-2 hover:shadow-xl hover:shadow-amber-500/5"
+                className="group bg-card/50 backdrop-blur-sm border border-zinc-800/50 rounded-2xl overflow-hidden hover:border-primary/30 transition-all hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5"
               >
                 <div className="relative h-48 bg-zinc-800">
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent z-10" />
                   {product.popular && (
-                    <span className="absolute top-3 left-3 z-20 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-full font-display">
+                    <span className="absolute top-3 left-3 z-20 bg-primary text-black text-xs font-bold px-3 py-1 rounded-full font-display">
                       Popular
                     </span>
                   )}
@@ -798,10 +798,10 @@ export default function Home() {
                   <h3 className="text-lg font-bold font-display">{product.name}</h3>
                   <p className="text-zinc-400 text-sm mt-1 line-clamp-2 font-body">{product.description}</p>
                   <div className="flex items-center justify-between mt-4">
-                    <span className="text-xl font-bold text-amber-500 font-display">Rs. {product.price}</span>
+                    <span className="text-xl font-bold text-primary font-display">Rs. {product.price}</span>
                     <button
                       onClick={() => addToCart(product)}
-                      className="p-2 bg-amber-500/10 hover:bg-amber-500/20 rounded-full transition-colors text-amber-500"
+                      className="p-2 bg-primary/10 hover:bg-primary/20 rounded-full transition-colors text-primary"
                     >
                       <FiPlus className="w-5 h-5" />
                     </button>
@@ -819,7 +819,7 @@ export default function Home() {
       <section id="reviews" className="py-20 bg-black border-t border-white/5 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-amber-500 text-sm font-semibold uppercase tracking-wider font-body">Testimonials</span>
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">Testimonials</span>
             <h2 className="text-4xl md:text-5xl font-bold mt-2 font-display">What Our Customers Say</h2>
           </div>
 
@@ -827,16 +827,16 @@ export default function Home() {
             {TESTIMONIALS.map((testimonial) => (
               <div
                 key={testimonial.id}
-                className="p-6 rounded-2xl bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/50 hover:border-amber-500/30 transition-all hover:-translate-y-1"
+                className="p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-zinc-800/50 hover:border-primary/30 transition-all hover:-translate-y-1"
               >
-                <div className="flex items-center gap-1 text-amber-500 mb-3">
+                <div className="flex items-center gap-1 text-primary mb-3">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <FiStar key={i} className={`w-4 h-4 ${i < Math.floor(testimonial.rating) ? 'fill-amber-500' : 'fill-zinc-600'}`} />
+                    <FiStar key={i} className={`w-4 h-4 ${i < Math.floor(testimonial.rating) ? 'fill-primary' : 'fill-zinc-600'}`} />
                   ))}
                 </div>
                 <p className="text-sm text-zinc-300 leading-relaxed font-body">&ldquo;{testimonial.text}&rdquo;</p>
                 <div className="mt-4 flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-500 font-bold text-sm font-display">
+                  <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm font-display">
                     {testimonial.name.charAt(0)}
                   </div>
                   <div>
@@ -855,10 +855,10 @@ export default function Home() {
       {/* ========================================== */}
       {/* FAQ */}
       {/* ========================================== */}
-      <section className="py-20 bg-zinc-950/50 border-t border-white/5">
+      <section className="py-20 bg-surface border-t border-white/5">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-amber-500 text-sm font-semibold uppercase tracking-wider font-body">FAQ</span>
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">FAQ</span>
             <h2 className="text-4xl md:text-5xl font-bold mt-2 font-display">Frequently Asked Questions</h2>
           </div>
 
@@ -866,7 +866,7 @@ export default function Home() {
             {FAQS.map((faq, index) => (
               <details
                 key={index}
-                className="group bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/50 rounded-2xl overflow-hidden transition-all hover:border-amber-500/30"
+                className="group bg-card/50 backdrop-blur-sm border border-zinc-800/50 rounded-2xl overflow-hidden transition-all hover:border-primary/30"
               >
                 <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
                   <span className="font-semibold text-lg font-display">{faq.question}</span>
@@ -888,7 +888,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
-              <span className="text-amber-500 text-sm font-semibold uppercase tracking-wider font-body">Contact</span>
+              <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">Contact</span>
               <h2 className="text-4xl md:text-5xl font-bold mt-2 font-display">Find Us</h2>
               <p className="text-zinc-400 mt-4 max-w-md font-body">
                 Visit our kitchen in Model Colony or reach out to us anytime.
@@ -896,23 +896,23 @@ export default function Home() {
 
               <div className="mt-8 space-y-6">
                 <div className="flex items-start gap-4">
-                  <FiMapPin className="w-5 h-5 text-amber-500 mt-1" />
+                  <FiMapPin className="w-5 h-5 text-primary mt-1" />
                   <div>
                     <p className="font-medium font-display">Location</p>
                     <p className="text-zinc-400 text-sm font-body">{BUSINESS_INFO.address}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <FiPhone className="w-5 h-5 text-amber-500 mt-1" />
+                  <FiPhone className="w-5 h-5 text-primary mt-1" />
                   <div>
                     <p className="font-medium font-display">Call Us</p>
-                    <a href={`tel:${BUSINESS_INFO.phoneLink}`} className="text-zinc-400 text-sm hover:text-amber-400 transition-colors font-body">
+                    <a href={`tel:${BUSINESS_INFO.phoneLink}`} className="text-zinc-400 text-sm hover:text-primary transition-colors font-body">
                       {BUSINESS_INFO.phone}
                     </a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
-                  <FiClock className="w-5 h-5 text-amber-500 mt-1" />
+                  <FiClock className="w-5 h-5 text-primary mt-1" />
                   <div>
                     <p className="font-medium font-display">Working Hours</p>
                     <p className="text-zinc-400 text-sm font-body">{BUSINESS_INFO.hours}</p>
@@ -939,7 +939,7 @@ export default function Home() {
                   href="https://maps.google.com/?q=Plot+13%2F3+sheet+21+Model+Colony+Malir+Karachi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-amber-500/10 hover:bg-amber-500/20 rounded-full text-sm font-medium transition-colors text-amber-400 font-body"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 hover:bg-primary/20 rounded-full text-sm font-medium transition-colors text-primary font-body"
                 >
                   <FiNavigation className="w-4 h-4" /> Directions
                 </a>
@@ -965,12 +965,12 @@ export default function Home() {
       {/* ========================================== */}
       {/* FOOTER */}
       {/* ========================================== */}
-      <footer className="border-t border-white/5 py-12 bg-zinc-950/50">
+      <footer className="border-t border-white/5 py-12 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-amber-500/30 flex-shrink-0 bg-zinc-800">
+                <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 flex-shrink-0 bg-zinc-800">
                   <Image
                     src="/rhlogo.PNG"
                     alt="RH Pizza Logo"
@@ -980,7 +980,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="text-2xl font-black tracking-tight font-display">
-                  RH <span className="text-amber-500">PIZZA</span>
+                  RH <span className="text-primary">PIZZA</span>
                 </div>
               </div>
               <p className="text-sm text-zinc-500 mt-1 font-body">{BUSINESS_INFO.tagline}</p>
@@ -989,43 +989,43 @@ export default function Home() {
               <a 
                 href="#menu" 
                 onClick={(e) => handleNavClick(e, 'menu')}
-                className="hover:text-amber-400 transition-colors"
+                className="hover:text-primary transition-colors"
               >
                 Menu
               </a>
               <a 
                 href="#reviews" 
                 onClick={(e) => handleNavClick(e, 'reviews')}
-                className="hover:text-amber-400 transition-colors"
+                className="hover:text-primary transition-colors"
               >
                 Reviews
               </a>
               <a 
                 href="#about" 
                 onClick={(e) => handleNavClick(e, 'about')}
-                className="hover:text-amber-400 transition-colors"
+                className="hover:text-primary transition-colors"
               >
                 About
               </a>
               <a 
                 href="#contact" 
                 onClick={(e) => handleNavClick(e, 'contact')}
-                className="hover:text-amber-400 transition-colors"
+                className="hover:text-primary transition-colors"
               >
                 Contact
               </a>
             </div>
             <div className="flex items-center gap-4">
-              <a href={BUSINESS_INFO.social.facebook} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-amber-400 transition-colors">
+              <a href={BUSINESS_INFO.social.facebook} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
                 <FaFacebook className="w-5 h-5" />
               </a>
-              <a href={BUSINESS_INFO.social.instagram} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-amber-400 transition-colors">
+              <a href={BUSINESS_INFO.social.instagram} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
                 <FaInstagram className="w-5 h-5" />
               </a>
-              <a href={BUSINESS_INFO.social.twitter} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-amber-400 transition-colors">
+              <a href={BUSINESS_INFO.social.twitter} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
                 <FaTwitter className="w-5 h-5" />
               </a>
-              <a href={BUSINESS_INFO.social.youtube} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-amber-400 transition-colors">
+              <a href={BUSINESS_INFO.social.youtube} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
                 <FaYoutube className="w-5 h-5" />
               </a>
             </div>
@@ -1063,7 +1063,7 @@ export default function Home() {
           onClick={() => setIsCartOpen(false)}
         />
         <div
-          className={`absolute right-0 top-0 h-full w-full max-w-md bg-zinc-900 border-l border-white/5 shadow-2xl transition-transform duration-300 ${
+          className={`absolute right-0 top-0 h-full w-full max-w-md bg-card border-l border-white/5 shadow-2xl transition-transform duration-300 ${
             isCartOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
@@ -1085,7 +1085,7 @@ export default function Home() {
                   <p className="text-zinc-400 font-body">Your cart is empty</p>
                   <button
                     onClick={() => setIsCartOpen(false)}
-                    className="mt-4 text-amber-500 hover:text-amber-400 transition-colors font-body"
+                    className="mt-4 text-primary hover:text-primary transition-colors font-body"
                   >
                     Start ordering
                   </button>
@@ -1098,7 +1098,7 @@ export default function Home() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-sm font-display">{item.name}</h4>
-                      <p className="text-amber-500 font-semibold font-display">Rs. {item.price}</p>
+                      <p className="text-primary font-semibold font-display">Rs. {item.price}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <button
                           onClick={() => updateQuantity(item.id, -1)}
@@ -1145,12 +1145,12 @@ export default function Home() {
                   )}
                   <div className="flex justify-between text-lg font-bold pt-2 border-t border-white/5">
                     <span className="font-body">Total</span>
-                    <span className="text-amber-500 font-display">Rs. {grandTotal}</span>
+                    <span className="text-primary font-display">Rs. {grandTotal}</span>
                   </div>
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-amber-500/30 font-display"
+                  className="w-full py-3 bg-gradient-to-r from-primary to-primary-dark text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/30 font-display"
                 >
                   Proceed to Checkout
                 </button>
@@ -1165,8 +1165,8 @@ export default function Home() {
       {/* ========================================== */}
       {showCheckout && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-zinc-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800/50 shadow-2xl shadow-amber-500/10">
-            <div className="sticky top-0 bg-zinc-900/95 backdrop-blur-sm p-6 border-b border-white/5 flex items-center justify-between z-10">
+          <div className="bg-card rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-zinc-800/50 shadow-2xl shadow-primary/10">
+            <div className="sticky top-0 bg-card/95 backdrop-blur-sm p-6 border-b border-white/5 flex items-center justify-between z-10">
               <h2 className="text-2xl font-bold font-display">Checkout</h2>
               <button
                 onClick={() => {
@@ -1188,21 +1188,21 @@ export default function Home() {
                       placeholder="Full Name"
                       value={orderForm.name}
                       onChange={(e) => setOrderForm({ ...orderForm, name: e.target.value })}
-                      className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent font-body"
+                      className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent font-body"
                     />
                     <input
                       type="tel"
                       placeholder="Phone Number"
                       value={orderForm.phone}
                       onChange={(e) => setOrderForm({ ...orderForm, phone: e.target.value })}
-                      className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent font-body"
+                      className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent font-body"
                     />
                     <input
                       type="email"
                       placeholder="Email (optional)"
                       value={orderForm.email}
                       onChange={(e) => setOrderForm({ ...orderForm, email: e.target.value })}
-                      className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent md:col-span-2 font-body"
+                      className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent md:col-span-2 font-body"
                     />
                   </div>
 
@@ -1213,7 +1213,7 @@ export default function Home() {
                         placeholder="Delivery Address"
                         value={orderForm.address}
                         onChange={(e) => setOrderForm({ ...orderForm, address: e.target.value })}
-                        className="w-full p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent font-body"
+                        className="w-full p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent font-body"
                       />
                       <div className="grid grid-cols-2 gap-4">
                         <input
@@ -1221,14 +1221,14 @@ export default function Home() {
                           placeholder="Area"
                           value={orderForm.area}
                           onChange={(e) => setOrderForm({ ...orderForm, area: e.target.value })}
-                          className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent font-body"
+                          className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent font-body"
                         />
                         <input
                           type="text"
                           placeholder="Landmark"
                           value={orderForm.landmark}
                           onChange={(e) => setOrderForm({ ...orderForm, landmark: e.target.value })}
-                          className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent font-body"
+                          className="p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent font-body"
                         />
                       </div>
                     </>
@@ -1239,7 +1239,7 @@ export default function Home() {
                     value={orderForm.notes}
                     onChange={(e) => setOrderForm({ ...orderForm, notes: e.target.value })}
                     rows={3}
-                    className="w-full p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none font-body"
+                    className="w-full p-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:ring-2 focus:ring-[#FBDA00] focus:border-transparent resize-none font-body"
                   />
 
                   <div>
@@ -1251,7 +1251,7 @@ export default function Home() {
                           onClick={() => setOrderForm({ ...orderForm, paymentMethod: method as any })}
                           className={`p-3 rounded-xl border-2 transition-all text-sm font-medium font-body ${
                             orderForm.paymentMethod === method
-                              ? 'border-amber-500 bg-amber-500/10 text-amber-500'
+                              ? 'border-primary bg-primary/10 text-primary'
                               : 'border-zinc-700 text-zinc-400 hover:border-zinc-500'
                           }`}
                         >
@@ -1272,7 +1272,7 @@ export default function Home() {
                         handlePlaceOrder();
                       }
                     }}
-                    className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-amber-500/30 font-display"
+                    className="w-full py-3 bg-gradient-to-r from-primary to-primary-dark text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/30 font-display"
                   >
                     {orderForm.paymentMethod !== 'cod' ? 'Continue to Payment' : 'Place Order'}
                   </button>
@@ -1280,8 +1280,8 @@ export default function Home() {
               ) : (
                 <>
                   <div className="text-center py-4">
-                    <div className="w-16 h-16 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <RiBankCardLine className="w-8 h-8 text-amber-500" />
+                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <RiBankCardLine className="w-8 h-8 text-primary" />
                     </div>
                     <h3 className="text-xl font-bold font-display">Complete Payment</h3>
                     <p className="text-zinc-400 text-sm mt-1 font-body">
@@ -1300,7 +1300,7 @@ export default function Home() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-zinc-400">Amount</span>
-                      <span className="font-bold text-amber-500 font-display">Rs. {grandTotal}</span>
+                      <span className="font-bold text-primary font-display">Rs. {grandTotal}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-zinc-400">Reference</span>
@@ -1318,7 +1318,7 @@ export default function Home() {
                     />
                     <label
                       htmlFor="screenshot"
-                      className="cursor-pointer flex flex-col items-center gap-2 text-zinc-400 hover:text-amber-400 transition-colors font-body"
+                      className="cursor-pointer flex flex-col items-center gap-2 text-zinc-400 hover:text-primary transition-colors font-body"
                     >
                       <FiUpload className="w-8 h-8" />
                       <span className="text-sm">Click to upload payment screenshot</span>
@@ -1337,7 +1337,7 @@ export default function Home() {
                     </button>
                     <button
                       onClick={handlePlaceOrder}
-                      className="flex-1 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-amber-500/30 font-display"
+                      className="flex-1 py-3 bg-gradient-to-r from-primary to-primary-dark text-black font-bold rounded-xl hover:scale-[1.02] transition-all shadow-lg shadow-primary/30 font-display"
                     >
                       Confirm Order
                     </button>
