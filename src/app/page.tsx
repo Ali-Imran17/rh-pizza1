@@ -23,8 +23,6 @@ import {
 
 import { FaCartShopping } from 'react-icons/fa6';
 
-import ShoppingCartIcon from '@iconify-react/fa-solid/shopping-cart';
-
 import { 
   BsBuilding,  
 } from 'react-icons/bs';
@@ -673,7 +671,7 @@ export default function Home() {
           className="relative flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-white/5 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-black hover:shadow-[0_0_20px_rgba(255,204,0,0.45)]"
         >
 
-          <ShoppingCartIcon className="w-5 h-5" />
+          <FaCartShopping className="w-5 h-5" />
 
           {cart.length > 0 && (
             <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 bg-primary text-black text-[10px] font-bold rounded-full flex items-center justify-center">
