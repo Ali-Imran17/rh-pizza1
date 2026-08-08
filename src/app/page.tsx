@@ -177,7 +177,7 @@ const PRODUCTS: Product[] = [
     description: 'Crispy fries topped with melted cheddar, mozzarella, and bacon bits.',
     price: 500,
     category: 'sides',
-    image: '/Cheesy Fries Test 2.PNG',
+    image: '/Cheesy Fries Test 2.png',
   },
   {
     id: 9,
@@ -185,7 +185,7 @@ const PRODUCTS: Product[] = [
     description: 'Spicy or BBQ chicken wings served with ranch dip.',
     price: 700,
     category: 'sides',
-    image: '/Chicken Wings.PNG',
+    image: '/Chicken Wings.png',
     spicy: true,
   },
   // Desserts
@@ -195,7 +195,7 @@ const PRODUCTS: Product[] = [
     description: 'Warm chocolate cake with a gooey molten center.',
     price: 350,
     category: 'dessert',
-    image: '/1] Chocolate Lava Cake.PNG',
+    image: '/1] Chocolate Lava Cake.png',
    
   },
   // Drinks
@@ -205,7 +205,7 @@ const PRODUCTS: Product[] = [
     description: 'Ice-cold Pepsi, 7Up, or Miranda to complement your meal.',
     price: 150,
     category: 'drinks',
-    image: '/1] Coca Cola.PNG',
+    image: '/1] Coca Cola.png',
   
   },
   {
@@ -214,7 +214,7 @@ const PRODUCTS: Product[] = [
     description: 'Ice-cold Pepsi, 7Up, or Miranda to complement your meal.',
     price: 150,
     category: 'drinks',
-    image: '/2] Sprite.PNG',
+    image: '/2] Sprite.png',
   
   },
   {
@@ -223,7 +223,7 @@ const PRODUCTS: Product[] = [
     description: 'Ice-cold Pepsi, 7Up, or Miranda to complement your meal.',
     price: 150,
     category: 'drinks',
-    image: '/3] Fanta.PNG',
+    image: '/3] Fanta.png',
   
   },
   {
@@ -232,7 +232,7 @@ const PRODUCTS: Product[] = [
     description: 'Stay hydrated with our chilled 500ml bottled water.',
     price: 60,
     category: 'drinks',
-    image: '/Water Bottle Small.PNG',
+    image: '/Small Water Bottle.png',
   
   },  
   {
@@ -241,7 +241,7 @@ const PRODUCTS: Product[] = [
     description: 'Stay hydrated with our chilled 500ml bottled water.',
     price: 100,
     category: 'drinks',
-    image: '/Water Bottle Large.PNG',
+    image: '/Water Bottle Large.png',
   
   },
 ];
