@@ -21,6 +21,10 @@ import {
   FaFacebook, FaInstagram, FaTwitter, FaYoutube 
 } from 'react-icons/fa';
 
+import { FaCartShopping } from 'react-icons/fa6';
+
+import ShoppingCartIcon from '@iconify-react/fa-solid/shopping-cart';
+
 import { 
   BsBuilding,  
 } from 'react-icons/bs';
@@ -30,7 +34,7 @@ import {
 } from 'react-icons/io5';
 
 import { 
-  MdLocalPizza, MdShoppingCart 
+  MdLocalPizza
 } from 'react-icons/md';
 
 import { 
@@ -110,7 +114,7 @@ const PRODUCTS: Product[] = [
     description: 'Our legendary creamy tikka pizza with tender chicken tikka, cream cheese, and special herbs.',
     price: 1200,
     category: 'pizza',
-    image: '/pizza1.png',
+    image: '/1] Creamy Tikka.png',
     popular: true,
     spicy: false,
   },
@@ -120,7 +124,7 @@ const PRODUCTS: Product[] = [
     description: 'The crowd-favorite loaded with pepperoni, chicken, bell peppers, onions, and extra cheese.',
     price: 1500,
     category: 'pizza',
-    image: '/pizza2.png',
+    image: '/2] RH Special.png',
     popular: true,
     vegetarian: false,
   },
@@ -130,7 +134,7 @@ const PRODUCTS: Product[] = [
     description: 'Spicy fajita chicken, onions, bell peppers, and jalapenos with a zesty sauce.',
     price: 1300,
     category: 'pizza',
-    image: '/pizza3.png',
+    image: '/3] Fajita Sensation.png',
     spicy: true,
   },
   {
@@ -139,7 +143,7 @@ const PRODUCTS: Product[] = [
     description: 'Classic Italian with fresh mozzarella, tomato sauce, and basil leaves.',
     price: 900,
     category: 'pizza',
-    image: '/pizza4.png',
+    image: '/4] Margherita.png',
    
   },
   {
@@ -148,7 +152,7 @@ const PRODUCTS: Product[] = [
     description: 'Double pepperoni, extra cheese, and a hint of oregano.',
     price: 1400,
     category: 'pizza',
-    image: '/pizza5.png',
+    image: '/5] Pepperoni Feast.png',
     popular: true,
   },
   {
@@ -157,7 +161,7 @@ const PRODUCTS: Product[] = [
     description: 'Grilled chicken, mushrooms, olives, and red onions on a creamy base.',
     price: 1350,
     category: 'pizza',
-    image: '/pizza6.png',
+    image: '/6] Chicken Supreme.png',
   },
   // Sides
   {
@@ -166,7 +170,7 @@ const PRODUCTS: Product[] = [
     description: 'Freshly baked bread with garlic butter, herbs, and a sprinkle of cheese.',
     price: 400,
     category: 'sides',
-    image: '/garlic-bread.png',
+    image: '/Garlic Bread.png',
    
   },
   {
@@ -175,7 +179,7 @@ const PRODUCTS: Product[] = [
     description: 'Crispy fries topped with melted cheddar, mozzarella, and bacon bits.',
     price: 500,
     category: 'sides',
-    image: '/cheesyfries.PNG',
+    image: '/Cheesy Fries Test 2.PNG',
   },
   {
     id: 9,
@@ -183,7 +187,7 @@ const PRODUCTS: Product[] = [
     description: 'Spicy or BBQ chicken wings served with ranch dip.',
     price: 700,
     category: 'sides',
-    image: '/wings.PNG',
+    image: '/Chicken Wings.PNG',
     spicy: true,
   },
   // Desserts
@@ -193,26 +197,53 @@ const PRODUCTS: Product[] = [
     description: 'Warm chocolate cake with a gooey molten center.',
     price: 350,
     category: 'dessert',
-    image: '/lavacake.PNG',
+    image: '/1] Chocolate Lava Cake.PNG',
    
   },
   // Drinks
   {
     id: 11,
-    name: 'Can of Soda',
+    name: 'Coca Cola',
     description: 'Ice-cold Pepsi, 7Up, or Miranda to complement your meal.',
     price: 150,
     category: 'drinks',
-    image: '/canofsoda.PNG',
+    image: '/1] Coca Cola.PNG',
   
   },
   {
     id: 12,
-    name: 'Bottle of Water',
+    name: 'Sprite',
+    description: 'Ice-cold Pepsi, 7Up, or Miranda to complement your meal.',
+    price: 150,
+    category: 'drinks',
+    image: '/2] Sprite.PNG',
+  
+  },
+  {
+    id: 13,
+    name: 'Fanta',
+    description: 'Ice-cold Pepsi, 7Up, or Miranda to complement your meal.',
+    price: 150,
+    category: 'drinks',
+    image: '/3] Fanta.PNG',
+  
+  },
+  {
+    id: 14,
+    name: 'Water Bottle 500ml',
+    description: 'Stay hydrated with our chilled 500ml bottled water.',
+    price: 60,
+    category: 'drinks',
+    image: '/Water Bottle Small.PNG',
+  
+  },  
+  {
+    id: 15,
+    name: 'Water Bottle 1.5 Litre',
     description: 'Stay hydrated with our chilled 500ml bottled water.',
     price: 100,
     category: 'drinks',
-    image: '/bottleofwater.PNG',
+    image: '/Water Bottle Large.PNG',
   
   },
 ];
@@ -540,129 +571,207 @@ export default function Home() {
         </div>
       )}
 
-      {/* ========================================== */}
-      {/* NAVBAR WITH LOGO */}
-      {/* ========================================== */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 py-4  bg-gradient-to-br from-black via-zinc-900 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {/* Logo Image */}
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30 flex-shrink-0 bg-zinc-800">
-              <Image
-                src="/rhlogo.PNG"
-                alt="RH Pizza Logo"
-                fill
-                className="object-cover"
-                sizes="40px"
-              />
-            </div>
-            <div className="text-2xl font-black tracking-tight font-display">
-              RH <span className="text-primary">PIZZA</span>
-            </div>
-          </div>
+{/* ========================================== */}
+{/* PREMIUM NAVBAR */}
+{/* ========================================== */}
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium font-body">
-            <a 
-              href="#menu" 
-              onClick={(e) => handleNavClick(e, 'menu')}
-              className="hover:text-primary transition-colors"
-            >
-              Menu
-            </a>
-            <a 
-              href="#reviews" 
-              onClick={(e) => handleNavClick(e, 'reviews')}
-              className="hover:text-primary transition-colors"
-            >
-              Reviews
-            </a>
-            <a 
-              href="#about" 
-              onClick={(e) => handleNavClick(e, 'about')}
-              className="hover:text-primary transition-colors"
-            >
-              About
-            </a>
-            <a 
-              href="#contact" 
-              onClick={(e) => handleNavClick(e, 'contact')}
-              className="hover:text-primary transition-colors"
-            >
-              Contact
-            </a>
-          </div>
+<nav className="fixed top-0 left-0 right-0 z-50 bg-black/45 backdrop-blur-2xl border-b border-primary/10 shadow-[0_8px_40px_rgba(0,0,0,0.45)]">
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="relative p-2 hover:bg-white/5 rounded-full transition-colors"
-            >
-              <MdShoppingCart className="w-6 h-6" />
-              {cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-black text-xs font-bold rounded-full flex items-center justify-center font-display">
-                  {cart.reduce((sum, item) => sum + item.quantity, 0)}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 hover:bg-white/5 rounded-full transition-colors"
-            >
-              <FiMenu className="w-5 h-5" />
-            </button>
-          </div>
+  <div className="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <div className="h-20 flex items-center justify-between">
+
+      {/* ====================================== */}
+      {/* LOGO */}
+      {/* ====================================== */}
+
+      <a
+        href="#"
+        className="flex items-center gap-3 group"
+      >
+        <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-primary/40 bg-zinc-900 transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:shadow-[0_0_18px_rgba(255,204,0,0.35)]">
+
+          <Image
+            src="/rhlogo.PNG"
+            alt="RH Pizza Logo"
+            fill
+            className="object-cover"
+            sizes="44px"
+          />
+
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 py-4 border-t border-white/5 space-y-3 text-sm font-body">
-            <a 
-              href="#menu" 
-              onClick={(e) => handleNavClick(e, 'menu')}
-              className="block px-2 py-2 hover:bg-white/5 rounded-lg transition-colors"
-            >
-              Menu
-            </a>
-            <a 
-              href="#reviews" 
-              onClick={(e) => handleNavClick(e, 'reviews')}
-              className="block px-2 py-2 hover:bg-white/5 rounded-lg transition-colors"
-            >
-              Reviews
-            </a>
-            <a 
-              href="#about" 
-              onClick={(e) => handleNavClick(e, 'about')}
-              className="block px-2 py-2 hover:bg-white/5 rounded-lg transition-colors"
-            >
-              About
-            </a>
-            <a 
-              href="#contact" 
-              onClick={(e) => handleNavClick(e, 'contact')}
-              className="block px-2 py-2 hover:bg-white/5 rounded-lg transition-colors"
-            >
-              Contact
-            </a>
-          </div>
-        )}
-      </nav>
+        <div className="text-3xl font-black tracking-wide select-none">
 
+          RH <span className="text-primary">PIZZA</span>
+
+        </div>
+      </a>
+
+      {/* ====================================== */}
+      {/* DESKTOP LINKS */}
+      {/* ====================================== */}
+
+      <div className="hidden md:flex items-center gap-10">
+
+        <a
+          href="#menu"
+          onClick={(e) => handleNavClick(e, "menu")}
+          className="group relative uppercase tracking-[2px] text-[14px] font-semibold text-white/80 hover:text-primary transition-all duration-300"
+        >
+          Menu
+
+          <span className="absolute left-0 -bottom-2 h-[2px] w-0 rounded-full bg-primary transition-all duration-300 group-hover:w-full"></span>
+
+        </a>
+
+        <a
+          href="#reviews"
+          onClick={(e) => handleNavClick(e, "reviews")}
+          className="group relative uppercase tracking-[2px] text-[14px] font-semibold text-white/80 hover:text-primary transition-all duration-300"
+        >
+          Reviews
+
+          <span className="absolute left-0 -bottom-2 h-[2px] w-0 rounded-full bg-primary transition-all duration-300 group-hover:w-full"></span>
+
+        </a>
+
+        <a
+          href="#about"
+          onClick={(e) => handleNavClick(e, "about")}
+          className="group relative uppercase tracking-[2px] text-[14px] font-semibold text-white/80 hover:text-primary transition-all duration-300"
+        >
+          About
+
+          <span className="absolute left-0 -bottom-2 h-[2px] w-0 rounded-full bg-primary transition-all duration-300 group-hover:w-full"></span>
+
+        </a>
+
+        <a
+          href="#contact"
+          onClick={(e) => handleNavClick(e, "contact")}
+          className="group relative uppercase tracking-[2px] text-[14px] font-semibold text-white/80 hover:text-primary transition-all duration-300"
+        >
+          Contact
+
+          <span className="absolute left-0 -bottom-2 h-[2px] w-0 rounded-full bg-primary transition-all duration-300 group-hover:w-full"></span>
+
+        </a>
+
+      </div>
+
+      {/* ====================================== */}
+      {/* RIGHT SIDE */}
+      {/* ====================================== */}
+
+      <div className="flex items-center gap-3">
+
+        {/* Cart */}
+
+        <button
+          onClick={() => setIsCartOpen(true)}
+          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-white/5 transition-all duration-300 hover:border-primary hover:bg-primary hover:text-black hover:shadow-[0_0_20px_rgba(255,204,0,0.45)]"
+        >
+
+          <ShoppingCartIcon className="w-5 h-5" />
+
+          {cart.length > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 bg-primary text-black text-[10px] font-bold rounded-full flex items-center justify-center">
+
+              {cart.reduce((sum, item) => sum + item.quantity, 0)}
+
+            </span>
+          )}
+
+        </button>
+
+        {/* Mobile Button */}
+
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-white/5 hover:bg-primary hover:text-black transition-all duration-300"
+        >
+
+          <FiMenu className="w-5 h-5" />
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {/* Gold Bottom Glow */}
+
+  <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"></div>
+
+  {/* ====================================== */}
+  {/* MOBILE MENU */}
+  {/* ====================================== */}
+
+  {isMenuOpen && (
+
+    <div className="md:hidden bg-black/95 backdrop-blur-3xl border-t border-primary/10">
+
+      <div className="px-6 py-6 space-y-3">
+
+        <a
+          href="#menu"
+          onClick={(e) => handleNavClick(e, "menu")}
+          className="block rounded-xl border border-transparent px-4 py-3 uppercase tracking-wider text-sm font-semibold text-white/80 transition-all duration-300 hover:border-primary/20 hover:bg-primary/10 hover:text-primary"
+        >
+          Menu
+        </a>
+
+        <a
+          href="#reviews"
+          onClick={(e) => handleNavClick(e, "reviews")}
+          className="block rounded-xl border border-transparent px-4 py-3 uppercase tracking-wider text-sm font-semibold text-white/80 transition-all duration-300 hover:border-primary/20 hover:bg-primary/10 hover:text-primary"
+        >
+          Reviews
+        </a>
+
+        <a
+          href="#about"
+          onClick={(e) => handleNavClick(e, "about")}
+          className="block rounded-xl border border-transparent px-4 py-3 uppercase tracking-wider text-sm font-semibold text-white/80 transition-all duration-300 hover:border-primary/20 hover:bg-primary/10 hover:text-primary"
+        >
+          About
+        </a>
+
+        <a
+          href="#contact"
+          onClick={(e) => handleNavClick(e, "contact")}
+          className="block rounded-xl border border-transparent px-4 py-3 uppercase tracking-wider text-sm font-semibold text-white/80 transition-all duration-300 hover:border-primary/20 hover:bg-primary/10 hover:text-primary"
+        >
+          Contact
+        </a>
+
+      </div>
+
+    </div>
+
+  )}
+
+</nav>
       {/* ========================================== */}
       {/* HERO SECTION */}
       {/* ========================================== */}
-      <section id="hero" className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+      <section id="hero" className="relative min-h-screen flex items-center pt-10 pb-16 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-black via-black/80 to-black/60 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-br from-black via-black/10 to-black/10 z-10" />
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center scale-105" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="relative z-10 max-w-7xl lg:ml-10 sm:ml-1 px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-3xl">
             <h1 className="text-5xl mt-20 sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] tracking-tight font-display">
               <span className="block text-primary">HOT, CHEESY</span>
-              <span className="block mt-2">& FRESH OFF THE OVEN</span>
+              <span className="block mt-2">& FRESH</span>
+              <span className="block mt-2">OFF THE</span>
+              <span className="block mt-2">OVEN</span>
             </h1>
 
             <p className="mt-6 text-lg text-zinc-300 max-w-xl font-body">
@@ -696,7 +805,7 @@ export default function Home() {
                 <div className="text-sm text-zinc-400 font-body">Avg. Delivery</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-primary font-display">{BUSINESS_INFO.rating}★</div>
+                <div className="text-2xl font-bold text-primary font-display">{BUSINESS_INFO.rating} ★</div>
                 <div className="text-sm text-zinc-400 font-body">Customer Rating</div>
               </div>
               <div>
@@ -741,77 +850,153 @@ export default function Home() {
       {/* ========================================== */}
       {/* MENU / PRODUCTS */}
       {/* ========================================== */}
-      <section id="menu" className="py-20 bg-surface border-t border-white/5 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
-              <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">Our Menu</span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-2 font-display">Featured Pizzas & More</h2>
-            </div>
-            <div className="flex flex-wrap gap-2 mt-4 md:mt-0">
-              {['all', 'pizza', 'sides', 'dessert', 'drinks'].map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all font-body ${
-                    selectedCategory === category
-                      ? 'bg-primary text-black'
-                      : 'bg-zinc-800/50 text-zinc-400 hover:bg-zinc-800'
-                  }`}
-                >
-                  {category.charAt(0).toUpperCase() + category.slice(1)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {PRODUCTS.filter(p => selectedCategory === 'all' || p.category === selectedCategory).map((product) => (
-              <div
-                key={product.id}
-                className="group bg-card/50 backdrop-blur-sm border border-zinc-800/50 rounded-2xl overflow-hidden hover:border-primary/30 transition-all hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5"
-              >
-                <div className="relative h-48 bg-zinc-800">
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent z-10" />
-                  {product.popular && (
-                    <span className="absolute top-3 left-3 z-20 bg-primary text-black text-xs font-bold px-3 py-1 rounded-full font-display">
-                      Popular
-                    </span>
-                  )}
-                  <div className="absolute bottom-3 left-3 z-20 flex gap-2">
-                    {product.vegetarian && (
-                      <span className="bg-green-500/20 text-green-400 text-xs px-2 py-0.5 rounded-full border border-green-500/30 font-body">Vegetarian</span>
-                    )}
-                    {product.spicy && (
-                      <span className="bg-red-500/20 text-red-400 text-xs px-2 py-0.5 rounded-full border border-red-500/30 font-body">Spicy</span>
-                    )}
-                  </div>
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-bold font-display">{product.name}</h3>
-                  <p className="text-zinc-400 text-sm mt-1 line-clamp-2 font-body">{product.description}</p>
-                  <div className="flex items-center justify-between mt-4">
-                    <span className="text-xl font-bold text-primary font-display">Rs. {product.price}</span>
-                    <button
-                      onClick={() => addToCart(product)}
-                      className="p-2 bg-primary/10 hover:bg-primary/20 rounded-full transition-colors text-primary"
-                    >
-                      <FiPlus className="w-5 h-5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <section id="menu" className="py-20 bg-surface border-t border-white/5 scroll-mt-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div>
+          <span className="text-primary text-sm font-semibold uppercase tracking-wider font-body">
+            Our Menu
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold mt-2 font-display">
+            Featured Pizzas & More
+          </h2>
         </div>
-      </section>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {['all', 'pizza', 'sides', 'dessert', 'drinks'].map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 font-body ${
+                selectedCategory === category
+                  ? 'bg-primary text-black'
+                  : 'bg-card text-zinc-400 hover:bg-zinc-800 hover:text-white'
+              }`}
+            >
+              {category.charAt(0).toUpperCase() + category.slice(1)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {PRODUCTS.filter(
+          (p) => selectedCategory === 'all' || p.category === selectedCategory
+        ).map((product) => (
+          <div
+            key={product.id}
+            className="
+              group
+              relative
+              aspect-[4/5]
+              rounded-3xl
+              overflow-hidden
+              bg-[#181818]
+              border border-white/5
+              transition-all
+              duration-400
+              ease-out
+              hover:-translate-y-3
+              hover:scale-[1.025]
+              hover:border-primary/30
+              hover:shadow-[0_30px_60px_rgba(0,0,0,0.55)]
+            "
+          >
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              className="
+                object-cover
+                transition-transform
+                duration-500
+                ease-out
+                group-hover:scale-110
+              "
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+
+            <div
+              className="
+                absolute inset-0
+                bg-gradient-to-t
+                from-black
+                via-black/55
+                to-transparent
+                transition-all
+                duration-500
+                group-hover:via-black/45
+              "
+            />
+
+            <div
+              className="
+                absolute
+                inset-0
+                opacity-0
+                group-hover:opacity-100
+                transition-opacity
+                duration-500
+                bg-gradient-to-br
+                from-primary/5
+                via-transparent
+                to-transparent
+              "
+            />
+
+            <div
+              className="
+                absolute
+                bottom-0
+                inset-x-0
+                p-5
+                transition-all
+                duration-300
+                group-hover:-translate-y-1
+              "
+            >
+              <h3 className="text-lg font-bold text-white font-display transition-colors duration-300 group-hover:text-primary">
+                {product.name}
+              </h3>
+
+              <p className="text-zinc-300 text-sm mt-1.5 line-clamp-2 font-body">
+                {product.description}
+              </p>
+
+              <div className="flex items-center justify-between mt-3">
+                <span className="text-xl font-bold text-primary font-display">
+                  Rs. {product.price}
+                </span>
+
+                <button
+                  onClick={() => addToCart(product)}
+                  className="
+                    w-9
+                    h-9
+                    flex
+                    items-center
+                    justify-center
+                    flex-shrink-0
+                    rounded-full
+                    bg-[#242007]
+                    text-primary
+                    transition-all
+                    duration-300
+                    hover:bg-primary
+                    hover:text-black
+                    hover:rotate-90
+                    group-hover:scale-110
+                  "
+                >
+                  <FiPlus className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
       {/* ========================================== */}
       {/* TESTIMONIALS */}
@@ -920,29 +1105,48 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-8 flex flex-wrap gap-5">
+              
+                {/* WhatsApp */}
                 <a
                   href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 rounded-full text-sm font-medium transition-colors font-body"
+                  className="group relative overflow-hidden inline-flex items-center gap-3 px-7 py-3 rounded-full bg-gradient-to-r from-green-600 to-green-500 text-white font-semibold shadow-lg shadow-green-600/20 transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(34,197,94,0.45)]"
                 >
-                  <FiMessageCircle className="w-4 h-4" /> WhatsApp
+                  <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  <span className="absolute -left-16 top-0 h-full w-12 rotate-12 bg-white/30 blur-md opacity-0 group-hover:opacity-100 group-hover:translate-x-[260px] transition-all duration-700"></span>
+              
+                  <FiMessageCircle className="w-5 h-5 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                  <span className="relative z-10">WhatsApp</span>
                 </a>
+              
+                {/* Call */}
                 <a
                   href={`tel:${BUSINESS_INFO.phoneLink}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-full text-sm font-medium transition-colors font-body"
+                  className="group relative overflow-hidden inline-flex items-center gap-3 px-7 py-3 rounded-full bg-zinc-800 border border-zinc-700 text-white font-semibold transition-all duration-300 hover:bg-zinc-700 hover:border-primary/40 hover:scale-105 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(255,106,0,0.35)]"
                 >
-                  <FiPhone className="w-4 h-4" /> Call Now
+                  <span className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  <span className="absolute -left-16 top-0 h-full w-12 rotate-12 bg-white/20 blur-md opacity-0 group-hover:opacity-100 group-hover:translate-x-[260px] transition-all duration-700"></span>
+              
+                  <FiPhone className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
+                  <span className="relative z-10">Call Now</span>
                 </a>
+              
+                {/* Directions */}
                 <a
                   href="https://maps.google.com/?q=Plot+13%2F3+sheet+21+Model+Colony+Malir+Karachi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 hover:bg-primary/20 rounded-full text-sm font-medium transition-colors text-primary font-body"
+                  className="group relative overflow-hidden inline-flex items-center gap-3 px-7 py-3 rounded-full bg-gradient-to-r from-orange-500 to-primary text-white font-semibold shadow-lg shadow-orange-500/20 transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(255,106,0,0.45)]"
                 >
-                  <FiNavigation className="w-4 h-4" /> Directions
+                  <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  <span className="absolute -left-16 top-0 h-full w-12 rotate-12 bg-white/30 blur-md opacity-0 group-hover:opacity-100 group-hover:translate-x-[260px] transition-all duration-700"></span>
+              
+                  <FiNavigation className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12" />
+                  <span className="relative z-10">Directions</span>
                 </a>
+              
               </div>
             </div>
 
@@ -985,50 +1189,90 @@ export default function Home() {
               </div>
               <p className="text-sm text-zinc-500 mt-1 font-body">{BUSINESS_INFO.tagline}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-400 font-body">
-              <a 
-                href="#menu" 
-                onClick={(e) => handleNavClick(e, 'menu')}
-                className="hover:text-primary transition-colors"
+
+            <div className="flex flex-wrap items-center gap-5 text-sm">
+            
+              <a
+                href="#menu"
+                onClick={(e) => handleNavClick(e, "menu")}
+                className="group relative uppercase tracking-[2px] font-semibold text-zinc-400 hover:text-primary transition-all duration-300"
               >
                 Menu
+                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
               </a>
-              <a 
-                href="#reviews" 
-                onClick={(e) => handleNavClick(e, 'reviews')}
-                className="hover:text-primary transition-colors"
+            
+              <span className="text-primary/40">•</span>
+            
+              <a
+                href="#reviews"
+                onClick={(e) => handleNavClick(e, "reviews")}
+                className="group relative uppercase tracking-[2px] font-semibold text-zinc-400 hover:text-primary transition-all duration-300"
               >
                 Reviews
+                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
               </a>
-              <a 
-                href="#about" 
-                onClick={(e) => handleNavClick(e, 'about')}
-                className="hover:text-primary transition-colors"
+            
+              <span className="text-primary/40">•</span>
+            
+              <a
+                href="#about"
+                onClick={(e) => handleNavClick(e, "about")}
+                className="group relative uppercase tracking-[2px] font-semibold text-zinc-400 hover:text-primary transition-all duration-300"
               >
                 About
+                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
               </a>
-              <a 
-                href="#contact" 
-                onClick={(e) => handleNavClick(e, 'contact')}
-                className="hover:text-primary transition-colors"
+            
+              <span className="text-primary/40">•</span>
+            
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, "contact")}
+                className="group relative uppercase tracking-[2px] font-semibold text-zinc-400 hover:text-primary transition-all duration-300"
               >
                 Contact
+                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-primary rounded-full transition-all duration-300 group-hover:w-full"></span>
               </a>
+            
             </div>
-            <div className="flex items-center gap-4">
-              <a href={BUSINESS_INFO.social.facebook} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
-                <FaFacebook className="w-5 h-5" />
-              </a>
-              <a href={BUSINESS_INFO.social.instagram} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
-                <FaInstagram className="w-5 h-5" />
-              </a>
-              <a href={BUSINESS_INFO.social.twitter} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
-                <FaTwitter className="w-5 h-5" />
-              </a>
-              <a href={BUSINESS_INFO.social.youtube} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-primary transition-colors">
-                <FaYoutube className="w-5 h-5" />
-              </a>
-            </div>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={BUSINESS_INFO.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-11 h-11 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-zinc-500 hover:bg-[#1877F2]/15 hover:border-[#1877F2]/40 hover:text-[#1877F2] hover:scale-110 hover:-translate-y-1 hover:rotate-6 hover:shadow-[0_0_25px_rgba(24,119,242,0.45)] transition-all duration-300"
+            >
+              <FaFacebook className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+            </a>
+          
+            <a
+              href={BUSINESS_INFO.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-11 h-11 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-zinc-500 hover:bg-pink-500/15 hover:border-pink-500/40 hover:text-pink-400 hover:scale-110 hover:-translate-y-1 hover:-rotate-6 hover:shadow-[0_0_25px_rgba(236,72,153,0.45)] transition-all duration-300"
+            >
+              <FaInstagram className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+            </a>
+          
+            <a
+              href={BUSINESS_INFO.social.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-11 h-11 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-zinc-500 hover:bg-sky-500/15 hover:border-sky-500/40 hover:text-sky-400 hover:scale-110 hover:-translate-y-1 hover:rotate-6 hover:shadow-[0_0_25px_rgba(14,165,233,0.45)] transition-all duration-300"
+            >
+              <FaTwitter className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+            </a>
+          
+            <a
+              href={BUSINESS_INFO.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-11 h-11 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-zinc-500 hover:bg-red-500/15 hover:border-red-500/40 hover:text-red-500 hover:scale-110 hover:-translate-y-1 hover:-rotate-6 hover:shadow-[0_0_25px_rgba(239,68,68,0.45)] transition-all duration-300"
+            >
+              <FaYoutube className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+            </a>
+          </div>
           </div>
           <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between text-sm text-zinc-500 font-body">
             <p>&copy; {new Date().getFullYear()} RH Pizza. All rights reserved.</p>
@@ -1044,7 +1288,7 @@ export default function Home() {
         href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=Hello%2C%20I'd%20like%20to%20place%20an%20order.`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 p-4 bg-green-600 hover:bg-green-700 rounded-full shadow-lg shadow-green-500/30 transition-all hover:scale-110"
+        className="fixed bottom-4 right-4 z-50 p-4 bg-green-600 hover:bg-green-700 rounded-full shadow-lg shadow-green-500/30 transition-all hover:scale-110"
         aria-label="Order on WhatsApp"
       >
         <FiMessageCircle className="w-6 h-6 text-white" />
@@ -1081,7 +1325,7 @@ export default function Home() {
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {cart.length === 0 ? (
                 <div className="text-center py-12">
-                  <MdShoppingCart className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
+                  <FaCartShopping className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
                   <p className="text-zinc-400 font-body">Your cart is empty</p>
                   <button
                     onClick={() => setIsCartOpen(false)}
@@ -1257,7 +1501,7 @@ export default function Home() {
                         >
                           {method === 'easypaisa' && 'EasyPaisa'}
                           {method === 'jazzcash' && 'JazzCash'}
-                          {method === 'bank' && 'Bank Transfer'}
+                          {method === 'bank' && 'Credit/Debit Card'}
                           {method === 'cod' && 'Cash on Delivery'}
                         </button>
                       ))}
